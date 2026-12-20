@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "HLS Sniffer (17890)",
+  "version": "0.3.0",
+  "description": "攔截 .m3u8 / .ts，未開 GUI 時自動喚起本機程式後送出",
+  "permissions": ["webRequest", "tabs", "storage", "scripting", "nativeMessaging"],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HLS Sniffer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
