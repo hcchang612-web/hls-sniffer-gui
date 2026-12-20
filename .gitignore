@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+release_pack/
+installer_output/
+.env
+cookies.txt
+*.mp4
+*.ts
+*.m3u8
