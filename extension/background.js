@@ -1,14 +1,12 @@
-const CAPTURE_ENDPOINT = "http://127.0.0.1:17890/capture";
+﻿const CAPTURE_ENDPOINT = "http://127.0.0.1:17890/capture";
 const HOST_NAME = "com.local.hls_launcher";
 const tabHeaders = new Map();
 
 function isStreamUrl(url) {
   const lower = (url || "").toLowerCase();
-  return (
-    lower.includes(".m3u8") ||
-    lower.includes("m3u8") ||
-    lower.includes(".ts")
-  );
+  if (lower.includes("/_/js/") || lower.includes(".js") || lower.includes(".css")) return false;
+  if (lower.includes("/hls_playlist/")) return false;
+  return lower.includes(".m3u8") || lower.includes("/hls_variant/");
 }
 
 function cleanTitle(rawTitle) {
@@ -167,3 +165,4 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   })();
   return true;
 });
+
